@@ -2,36 +2,26 @@
 
 char	*get_next_line(int fd)
 {
-	static char		buffer[BUFFER_SIZE];
-	t_line			line;
-	ssize_t			chars_read;
-	ssize_t			i;
+	static t_remainder	remainder;
+	char				*line;
+	char				buffer[BUFFER_SIZE];
+	ssize_t				chars_read;
+	ssize_t				newline;
 
 	if (read(fd, NULL, 0) < 0)
 		return (NULL);
-	line.line_ptr = NULL;
-	i = 0;
-	if (!check_for_content(buffer))
-		chars_read = read(fd, buffer, BUFFER_SIZE);
-	// TODO: implement a function to handle the line and the buffer
-	while (chars_read > 0)
+	to_zero(buffer, BUFFER_SIZE);
+	line = NULL;
+	if (remainder.remainder_ptr)
 	{
-		i = search_newline(buffer);
-		if (i >= 0)
+		newline = search_newline(remainder.remainder_ptr, remainder.current_size);
+		if (newline > 0)
 		{
-			line.line_ptr = my_realloc(line.line_ptr, line.current_size, i + 1);
-			line.current_size += i;
-			break;
-		}
-		else if (i < 0)
-		{
-			line.line_ptr = my_realloc(line, line.current_size, i);
-			i = 0;
-			chars_read = read(fd, buffer, BUFFER_SIZE);
-		}
+			line = malloc(newline + 1);
+			if (!line)
+				return (NULL);
+			my_memcpy(line, remainder, newline);
+			remainder.remainder_ptr = my_realloc(remainder.remainder_ptr, remainder.current_size,
 	}
-	// TODO: implement a way to allocate enough space for the null terminator without having extra unused space
-	if (line)
-		line[line.current_size] = '\0';
 	return (line);
 }

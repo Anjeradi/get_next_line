@@ -8,11 +8,11 @@
 # include <unistd.h>
 # include <stdlib.h>
 
-typedef struct t_line
+typedef struct t_remainder
 {
-	char	*line_ptr;
-	size_t	old_size;
-}			t_line;
+	char	*remainder_ptr;
+	size_t	current_size;
+}			t_remainder;
 
 char	*get_next_line(int fd);
 void	*my_realloc(void *ptr, size_t old_size, size_t new_size);

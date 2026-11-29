@@ -1,5 +1,15 @@
 #include "get_next_line.h"
 
+
+void	to_zero(char buffer[], size_t size)
+{
+	size_t	i;
+
+	i = 0;
+	while (i < size)
+		buffer[i++] = 0;
+}
+
 ssize_t	search_newline(char *buffer, size_t size)
 {
 	ssize_t	i;
@@ -12,19 +22,19 @@ ssize_t	search_newline(char *buffer, size_t size)
 	return (-1);
 }
 
-void	*realloc_line(void *ptr, size_t current_size, size_t additional_size)
+void	*my_realloc(void *ptr, size_t old_size, size_t new_size)
 {
 	void *new_ptr;
 
 	if (!ptr)
 	{
-		new_ptr = malloc(additional_size);
+		new_ptr = malloc(new_size);
 		return (new_ptr);
 	}
-	new_ptr = malloc(current_size + additional_size);
+	new_ptr = malloc(old_size + new_size);
 	if (!new_ptr)
 		return (ptr);
-	my_memcpy(new_ptr, ptr, current_size);
+	my_memcpy(new_ptr, ptr, old_size);
 	free(ptr);
 	return (new_ptr);
 }
