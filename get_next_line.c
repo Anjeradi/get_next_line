@@ -2,26 +2,29 @@
 
 char	*get_next_line(int fd)
 {
-	static t_remainder	remainder;
-	char				*line;
-	char				buffer[BUFFER_SIZE];
-	ssize_t				chars_read;
-	ssize_t				newline;
+	t_line		line;
+	static char	buffer[BUFFER_SIZE];
+	ssize_t		chars_read;
+	ssize_t		newline;
 
-	if (read(fd, NULL, 0) < 0)
+	if (fd < 0 || read(fd, NULL, 0) < 0)
 		return (NULL);
-	to_zero(buffer, BUFFER_SIZE);
-	line = NULL;
-	if (remainder.remainder_ptr)
+	line.line_ptr = NULL;
+	line.current_size = 0;
+	newline = -1;
+	if (buffer)
+		newline = search_newline(buffer + last_char_read);
+	if (newline >= 0)
 	{
-		newline = search_newline(remainder.remainder_ptr, remainder.current_size);
-		if (newline > 0)
-		{
-			line = malloc(newline + 1);
-			if (!line)
-				return (NULL);
-			my_memcpy(line, remainder, newline);
-			remainder.remainder_ptr = my_realloc(remainder.remainder_ptr, remainder.current_size,
+		line.line_ptr = malloc(newline + 1);
+		if (!line.line_ptr)
+			return (NULL);
 	}
+	else
+	{
+		line.line_ptr = 
+			
+	
+	
 	return (line);
 }

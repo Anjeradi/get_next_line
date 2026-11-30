@@ -1,7 +1,7 @@
 #include "get_next_line.h"
 
 
-void	to_zero(char buffer[], size_t size)
+void	to_zero(char *buffer, size_t size)
 {
 	size_t	i;
 
@@ -22,7 +22,7 @@ ssize_t	search_newline(char *buffer, size_t size)
 	return (-1);
 }
 
-void	*my_realloc(void *ptr, size_t old_size, size_t new_size)
+void	*append(void *ptr, size_t old_size, size_t new_size)
 {
 	void *new_ptr;
 
