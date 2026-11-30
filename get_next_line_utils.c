@@ -1,9 +1,14 @@
 #include "get_next_line.h"
 
-void	to_zero(char *buffer, size_t size)
+void	to_zero(char *buffer, ssize_t size)
 {
-	while (--size)
-		*(buffer++) = 0;
+	ssize_t	i;
+	
+	if (size < 0)
+		return ;
+	i = 0;
+	while (i < size)
+		buffer[i++] = 0;
 }
 
 ssize_t	search_newline(char *buffer)
@@ -21,11 +26,11 @@ ssize_t	search_newline(char *buffer)
 char	*append(char *line, const char *buffer, ssize_t bline_size)
 {
 	char	*appended_string;
-	size_t 	line_length;
+	ssize_t 	line_length;
 
-	line_length = 0;
 	if (bline_size < 0)
 		return (NULL);
+	line_length = 0;
 	if (line)
 		while (*line)
 			line_length++;
@@ -33,33 +38,32 @@ char	*append(char *line, const char *buffer, ssize_t bline_size)
 	if (!appended_string)
 		return (NULL);
 	my_memcpy(appended_string, line, line_length);
-	my_memcpy(appended_string, buffer, bline_size);
+	my_memcpy(appended_string + line_length, buffer, bline_size);
 	appended_string[line_length + bline_size] = '\0';
 	free(line);
 	return (appended_string);
 }
 
 void	my_memcpy(void *appended_string,
-				  const void *line_or_buffer, size_t size)
+				  const void *line_or_buffer, ssize_t size)
 {
 	unsigned char		*app_ptr;
 	const unsigned char *line_buff_ptr;
 	
-	if (!appended_string || !line_or_buffer)
+	if (!appended_string || !line_or_buffer || size < 1)
 		return ;
 	app_ptr = appended_string;
 	line_buff_ptr = line_or_buffer;
-	while (--size)
+	while (size--)
 		*(app_ptr++) = *(line_buff_ptr++);
 }
 
-void	clean_buffer(char *buffer, size_t chars_read, size_t newline)
+void	clean_buffer(char *buffer, ssize_t chars_read, ssize_t newline)
 {
-	size_t	new_length;
+	ssize_t	new_length;
 
 	new_length = chars_read - newline;
 	to_zero(buffer, newline);
 	my_memcpy(buffer, buffer + newline, new_length);
 	to_zero(buffer + new_length, BUFFER_SIZE - new_length);
 }
-

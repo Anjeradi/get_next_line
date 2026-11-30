@@ -10,12 +10,15 @@ char	*get_next_line(int fd)
 	if (fd < 0 || read(fd, NULL, 0) < 0)
 		return (NULL);
 	line = NULL;
-	newline = search_newline(buffer);
+	chars_read = 1;
 	while (newline < 0)
 	{
-		line = append(line, buffer, newline);
 		chars_read = read(fd, buffer, BUFFER_SIZE);
+		if (!chars_read)
+			break ;
 		newline = search_newline(buffer);
+		if (newline < 0)
+			line = append(line, buffer, newline);
 	}
 	line = append(line, buffer, newline);
 	clean_buffer(buffer, chars_read, newline);

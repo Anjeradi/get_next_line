@@ -13,23 +13,17 @@
 # include <unistd.h>
 # include <stdlib.h>
 
-typedef struct t_line
-{
-	char	*line_ptr;
-	ssize_t	current_size;
-}			t_line;
-
 char	*get_next_line(int fd);
 
-void	to_zero(char *buffer, size_t size);
+void	to_zero(char *buffer, ssize_t size);
 
 ssize_t	search_newline(char *buffer);
 
 char	*append(char *line, const char *buffer, ssize_t bline_size);
 
 void	my_memcpy(void *appended_string,
-				  const void *line_or_buffer, size_t size);
+				  const void *line_or_buffer, ssize_t size);
 
-void	clean_buffer(char *buffer, size_t chars_read, size_t newline);
+void	clean_buffer(char *buffer, ssize_t chars_read, ssize_t newline);
 
 #endif /* GET_NEXT_LINE_H */
