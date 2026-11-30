@@ -20,6 +20,16 @@ typedef struct t_line
 }			t_line;
 
 char	*get_next_line(int fd);
-void	*my_realloc(void *ptr, size_t old_size, size_t new_size);
 
-#endif /* GET_NEXT_LINE_ */
+void	to_zero(char *buffer, size_t size);
+
+ssize_t	search_newline(char *buffer);
+
+char	*append(char *line, const char *buffer, ssize_t bline_size);
+
+void	my_memcpy(void *appended_string,
+				  const void *line_or_buffer, size_t size);
+
+void	clean_buffer(char *buffer, size_t chars_read, size_t newline);
+
+#endif /* GET_NEXT_LINE_H */

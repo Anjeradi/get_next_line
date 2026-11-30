@@ -2,29 +2,22 @@
 
 char	*get_next_line(int fd)
 {
-	t_line		line;
-	static char	buffer[BUFFER_SIZE];
+	char		*line;
+	static char	buffer[BUFFER_SIZE + 1];
 	ssize_t		chars_read;
 	ssize_t		newline;
 
 	if (fd < 0 || read(fd, NULL, 0) < 0)
 		return (NULL);
-	line.line_ptr = NULL;
-	line.current_size = 0;
-	newline = -1;
-	if (buffer)
-		newline = search_newline(buffer + last_char_read);
-	if (newline >= 0)
+	line = NULL;
+	newline = search_newline(buffer);
+	while (newline < 0)
 	{
-		line.line_ptr = malloc(newline + 1);
-		if (!line.line_ptr)
-			return (NULL);
+		line = append(line, buffer, newline);
+		chars_read = read(fd, buffer, BUFFER_SIZE);
+		newline = search_newline(buffer);
 	}
-	else
-	{
-		line.line_ptr = 
-			
-	
-	
+	line = append(line, buffer, newline);
+	clean_buffer(buffer, chars_read, newline);
 	return (line);
 }
