@@ -12,4 +12,5 @@ int main(void)
 		printf("%s", line);
 		free(line);
 	}
+	close(fd);
 }
