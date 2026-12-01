@@ -10,20 +10,19 @@ char	*get_next_line(int fd)
 	if (fd < 0 || read(fd, NULL, 0) < 0)
 		return (NULL);
 	line = NULL;
-	chars_read = check_buff(fd, &stream);
-	while (chars_read)
+	chars_read = read_into_buff(fd,
+	while (1)
 	{
-		newline = search_newline(stream.b_ptr);
+		chars_read = read_into_buff(fd, &stream);
+		if (!chars_read)
+			return (line)
+		newline = search_newline(stream.buffer);
 		if (newline < 0)
-		{
-			line = append(line, stream.b_ptr, my_strlen(stream.b_ptr));
-			chars_read = read(fd, stream.buffer, BUFFER_SIZE);
-			stream.b_ptr = stream.buffer;
-		}
+			line = append(line, stream.buffer, my_strlen(stream.buffer));
 		else
 		{
-			line = append(line, stream.buffer, newline);
-			stream.b_ptr = stream.buffer + newline;
+			line = append(line, stream.b_ptr, newline);
+			stream.b_ptr += newline + 1;
 			break;
 		}
 	}

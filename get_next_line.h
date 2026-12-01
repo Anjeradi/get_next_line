@@ -3,7 +3,7 @@
 
 #ifndef BUFFER_SIZE
 # define BUFFER_SIZE 4096
-#elif BUFFER_SIZE < 0
+#elif BUFFER_SIZE <= 0
 # define BUFFER_SIZE 4096
 #elif BUFFER_SIZE > 1000000
 # define BUFFER_SIZE 4096

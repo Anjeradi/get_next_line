@@ -7,10 +7,12 @@ int main(void)
 	char *line;
 	int fd = open("test.txt", O_RDONLY);
 
-	for (line = get_next_line(fd); line; line = get_next_line(fd))
+	line = get_next_line(fd);
+	while (line)
 	{
 		printf("%s", line);
 		free(line);
+		line = get_next_line(fd);
 	}
 	close(fd);
 }
