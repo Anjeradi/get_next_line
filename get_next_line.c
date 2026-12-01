@@ -20,9 +20,10 @@ char	*get_next_line(int fd)
 			line = append(line, stream.buffer, my_strlen(stream.buffer));
 		else
 		{
+			newline++;
 			line = append(line, stream.b_ptr, newline);
-			stream.b_ptr += newline + 1;
-			stream.dont_read = 0;
+			stream.b_ptr += newline;
+			stream.dont_read = 1;
 			break;
 		}
 	}

@@ -57,7 +57,7 @@ void	my_memcpy(char *appended_string,
 
 ssize_t	read_into_buff(int fd, t_stream *stream)
 {
-	if (!stream->dont_read)
+	if (stream->dont_read)
 		return 1;
 	stream->b_ptr = stream->buffer;
 	stream->dont_read = 1;
