@@ -17,19 +17,20 @@ typedef struct t_stream
 {
 	char	buffer[BUFFER_SIZE + 1];
 	char	*b_ptr;
+	short	dont_read;
 }			t_stream;
 
 char	*get_next_line(int fd);
 
 ssize_t	my_strlen(const char *buffer);
 
-ssize_t	search_newline(char *buffer);
+ssize_t	search_newline(const char *buffer);
 
 char	*append(char *line, const char *buffer, ssize_t bline_size);
 
-void	my_memcpy(void *appended_string,
-				  const void *line_or_buffer, ssize_t size);
+void	my_memcpy(char *appended_string,
+				  const char *line_or_buffer, ssize_t size);
 
-ssize_t	check_buff(int fd, t_stream *stream);
+ssize_t	read_into_buff(int fd, t_stream *stream);
 
 #endif /* GET_NEXT_LINE_H */
