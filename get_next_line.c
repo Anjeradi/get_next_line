@@ -14,14 +14,16 @@ char	*get_next_line(int fd)
 	{
 		chars_read = read_into_buff(fd, &stream);
 		if (!chars_read)
-			return (line);
+			return (NULL);
 		newline = search_newline(stream.b_ptr);
 		if (newline < 0)
+		{
 			line = append(line, stream.buffer, my_strlen(stream.buffer));
+			stream.dont_read = 0;
+		}
 		else
 		{
-			newline++;
-			line = append(line, stream.b_ptr, newline);
+			line = append(line, stream.b_ptr, ++newline);
 			stream.b_ptr += newline;
 			stream.dont_read = 1;
 			break;
