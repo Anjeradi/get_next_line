@@ -8,7 +8,7 @@ int main(void)
 	int fd = open("test.txt", O_RDONLY);
 
 	line = get_next_line(fd);
-	while (line)
+	while (line != NULL)
 	{
 		printf("%s", line);
 		free(line);
