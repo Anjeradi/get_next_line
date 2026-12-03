@@ -12,15 +12,10 @@ ssize_t	search_newline(const char *buffer, ssize_t chars_read)
 	return (-1);
 }
 
-char	*append(char *line, const char *buffer, ssize_t bline_size)
+char	*append(char *line, ssize_t line_length, const char *buffer, ssize_t bline_size)
 {
 	char	*app_string;
-	ssize_t	line_length;
 
-	line_length = 0;;
-	if (line)
-		while (line[line_length])
-			line_length++;
 	app_string = malloc(line_length + bline_size + 1);
 	if (!app_string)
 		return (NULL);

@@ -29,7 +29,7 @@ ssize_t	my_strlen(const char *buffer);
 
 ssize_t	search_newline(const char *buffer, ssize_t chars_read);
 
-char	*append(char *line, const char *buffer, ssize_t bline_size);
+char	*append(char *line, ssize_t, const char *buffer, ssize_t bline_size);
 
 void	my_memcpy(char *appended_string,
 				  const char *line_or_buffer, ssize_t size);

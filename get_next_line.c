@@ -3,10 +3,12 @@
 char	*get_next_line(int fd)
 {
 	char			*line;
+	ssize_t			line_length;
 	static t_stream	stream;
 	ssize_t			newline;
 
 	line = NULL;
+	line_length = 0;
 	while (1)
 	{
 		read_into_buff(fd, &stream);
@@ -15,12 +17,13 @@ char	*get_next_line(int fd)
 		newline = search_newline(stream.buffer + stream.current_char, stream.chars_read);
 		if (newline > -1)
 		{
-			line = append(line, stream.buffer + stream.current_char, newline);
+			line = append(line, line_length,  stream.buffer + stream.current_char, newline);
 			stream.current_char += newline;
 			break;
 		}
-		line = append(line, stream.buffer, stream.chars_read);
+		line = append(line, line_length, stream.buffer, stream.chars_read);
 		stream.current_char += stream.chars_read;
+		line_length += stream.chars_read;
 	}
 	return (line);
 }

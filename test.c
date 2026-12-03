@@ -5,7 +5,7 @@
 int main(void)
 {
 	char *line;
-	int fd = open("a.out", O_RDONLY);
+	int fd = open("not_newline.txt", O_RDONLY);
 
 	line = get_next_line(fd);
 	while (line)
