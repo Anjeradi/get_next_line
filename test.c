@@ -5,10 +5,10 @@
 int main(void)
 {
 	char *line;
-	int fd = open("not_newline.txt", O_RDONLY);
+	int fd = open("a.out", O_RDONLY);
 
 	line = get_next_line(fd);
-	while (line != NULL)
+	while (line)
 	{
 		printf("%s", line);
 		free(line);
