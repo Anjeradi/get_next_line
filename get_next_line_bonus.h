@@ -1,5 +1,5 @@
-#ifndef GET_NEXT_LINE_H
-# define GET_NEXT_LINE_H
+#ifndef GET_NEXT_LINE_BONUS_H
+# define GET_NEXT_LINE_BONUS_H
 
 #if BUFFER_SIZE < 1
 # undef BUFFER_SIZE
@@ -40,4 +40,4 @@ void	my_memcpy(char *appended_string,
 
 void read_into_buff(int fd, t_stream *stream);
 
-#endif /* GET_NEXT_LINE_H */
+#endif /* GET_NEXT_LINE_BONUS_H */
