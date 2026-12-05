@@ -21,9 +21,10 @@ char	*get_next_line(int fd)
 			stream.current_char += newline;
 			break;
 		}
-		line = append(line, line_length, stream.buffer, stream.chars_read);
+		line = append(line, line_length, stream.buffer + stream.current_char, stream.chars_read);
+		line_length += stream.chars_read - stream.current_char;
 		stream.current_char += stream.chars_read;
-		line_length += stream.chars_read;
+
 	}
 	return (line);
 }
