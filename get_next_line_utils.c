@@ -14,17 +14,20 @@ ssize_t	search_newline(const char *buffer, ssize_t chars_read)
 	return (-1);
 }
 
-char	*append(char *line, ssize_t line_length, const char *buffer, ssize_t bline_size)
+char	*append(t_line *line_s, const char *buffer, ssize_t bline_size)
 {
 	char	*app_string;
 
-	app_string = malloc(line_length + bline_size + 1);
+	app_string = malloc(line_s->length + bline_size + 1);
 	if (!app_string)
-		return (line);
-	my_memcpy(app_string, line, line_length);
-	my_memcpy(app_string + line_length, buffer, bline_size);
-	app_string[line_length + bline_size] = '\0';
-	free(line);
+	{
+		free(line_s->line);
+		return (NULL);
+	}
+	my_memcpy(app_string, line_s->line, line_s->length);
+	my_memcpy(app_string + line_s->length, buffer, bline_size);
+	app_string[line_s->length + bline_size] = '\0';
+	free(line_s->line);
 	return (app_string);
 }
 
@@ -50,3 +53,4 @@ void	read_into_buff(int fd, t_stream *stream)
 	stream->current_char = 0;
 	stream->chars_read = read(fd, stream->buffer, BUFFER_SIZE);
 }
+

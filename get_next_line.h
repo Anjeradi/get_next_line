@@ -18,18 +18,22 @@
 
 typedef struct t_stream
 {
-	char			buffer[BUFFER_SIZE + 1];
-	unsigned int	current_char;
-	ssize_t			chars_read;
+	char	buffer[BUFFER_SIZE + 1];
+	ssize_t	current_char;
+	ssize_t	chars_read;
 }			t_stream;
+
+typedef struct t_line
+{
+	char	*line;
+	ssize_t	length;
+}			t_line;
 
 char	*get_next_line(int fd);
 
-ssize_t	my_strlen(const char *buffer);
-
 ssize_t	search_newline(const char *buffer, ssize_t chars_read);
 
-char	*append(char *line, ssize_t, const char *buffer, ssize_t bline_size);
+char	*append(t_line *line_s, const char *buffer, ssize_t bline_size);
 
 void	my_memcpy(char *appended_string,
 				  const char *line_or_buffer, ssize_t size);
