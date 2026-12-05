@@ -1,9 +1,9 @@
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 char	*get_next_line(int fd)
 {
 	t_line			line_s;
-	static t_stream	stream[1024];
+	static t_stream	stream[MAX_FDS];
 	ssize_t			newline;
 
 	line_s.line = NULL;

@@ -16,6 +16,8 @@
 # include <unistd.h>
 # include <stdlib.h>
 
+# define MAX_FDS 1024
+
 typedef struct t_stream
 {
 	char	buffer[BUFFER_SIZE + 1];
