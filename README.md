@@ -28,7 +28,7 @@ cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 \
 get_next_line.c get_next_line_utils.c main.c -o gnl
 ```
 
-`BUFFER_SIZE` determines the max number of bytes that can be read on each call to `read()`.
+`BUFFER_SIZE` determines the maximum number of bytes that can be read on each call to `read()`.
 
 If not defined during compilation, the program uses the default value specified in the source code.
 
