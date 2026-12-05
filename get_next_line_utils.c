@@ -5,10 +5,12 @@ ssize_t	search_newline(const char *buffer, ssize_t chars_read)
 	ssize_t i;
 
 	i = 0;
-	while (i < chars_read && buffer[i] != '\n')
+	while (i < chars_read)
+	{
+		if (buffer[i] == '\n')
+			return (i + 1);
 		i++;
-	if (buffer[i] == '\n')
-		return (i + 1);
+	}
 	return (-1);
 }
 
@@ -18,10 +20,11 @@ char	*append(char *line, ssize_t line_length, const char *buffer, ssize_t bline_
 
 	app_string = malloc(line_length + bline_size + 1);
 	if (!app_string)
-		return (NULL);
+		return (line);
 	my_memcpy(app_string, line, line_length);
 	my_memcpy(app_string + line_length, buffer, bline_size);
 	app_string[line_length + bline_size] = '\0';
+	free(line);
 	return (app_string);
 }
 
