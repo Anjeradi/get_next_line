@@ -1,30 +1,42 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ajeremy <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 16:11:34 by ajeremy           #+#    #+#             */
+/*   Updated: 2026/12/07 16:11:39 by ajeremy          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 char	*get_next_line(int fd)
 {
-	t_line			line_s;
-	static t_stream	stream;
+	t_line			ln_s;
+	static t_stream	strm;
 	ssize_t			newline;
 
-	line_s.line = NULL;
-	line_s.length = 0;
+	ln_s.line = NULL;
+	ln_s.len = 0;
 	while (1)
 	{
-		read_into_buff(fd, &stream);
-		if (stream.chars_read < 1)
+		read_into_buff(fd, &strm);
+		if (strm.read < 1)
 			break ;
-		newline = search_newline(stream.buffer + stream.current_char, stream.chars_read - stream.current_char);
+		newline = search_newline(strm.buff + strm.curr, strm.read - strm.curr);
 		if (newline > -1)
 		{
-			line_s.line = append(&line_s, stream.buffer + stream.current_char, newline);
-			stream.current_char += newline;
-			break;
-		}
-		line_s.line = append(&line_s, stream.buffer + stream.current_char, stream.chars_read - stream.current_char);
-		if (!line_s.line)
+			ln_s.line = append(&ln_s, strm.buff + strm.curr, newline);
+			strm.curr += newline;
 			break ;
-		line_s.length += stream.chars_read - stream.current_char;
-		stream.current_char += stream.chars_read - stream.current_char;
+		}
+		ln_s.line = append(&ln_s, strm.buff + strm.curr, strm.read - strm.curr);
+		if (!ln_s.line)
+			break ;
+		ln_s.len += strm.read - strm.curr;
+		strm.curr += strm.read - strm.curr;
 	}
-	return (line_s.line);
+	return (ln_s.line);
 }

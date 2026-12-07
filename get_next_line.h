@@ -18,15 +18,15 @@
 
 typedef struct t_stream
 {
-	char	buffer[BUFFER_SIZE + 1];
-	ssize_t	current_char;
-	ssize_t	chars_read;
+	char	buff[BUFFER_SIZE + 1];
+	ssize_t	curr;
+	ssize_t	read;
 }			t_stream;
 
 typedef struct t_line
 {
 	char	*line;
-	ssize_t	length;
+	ssize_t	len;
 }			t_line;
 
 char	*get_next_line(int fd);
