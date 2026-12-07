@@ -6,7 +6,7 @@
 /*   By: ajeremy <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 16:04:23 by ajeremy           #+#    #+#             */
-/*   Updated: 2026/12/07 16:04:26 by ajeremy          ###   ########.fr       */
+/*   Updated: 2026/12/07 21:36:56 by ajeremy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ char	*get_next_line(int fd)
 	static t_stream	s[MAX_FDS];
 	ssize_t			newline;
 
+	if (fd < 0)
+		return (NULL);
 	ln.line = NULL;
 	ln.len = 0;
 	while (1)

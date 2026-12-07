@@ -62,6 +62,11 @@ void	read_into_buff(int fd, t_stream *stream)
 {
 	if (stream->curr < stream->read)
 		return ;
+	if (fd < 0)
+	{
+		stream->read = -1;
+		return ;
+	}
 	stream->curr = 0;
 	stream->read = read(fd, stream->buff, BUFFER_SIZE);
 }
