@@ -19,7 +19,7 @@
 # elif BUFFER_SIZE > 1000000
 #  undef BUFFER_SIZE
 #  define BUFFER_SIZE 4096
-# endif
+# endif /* BUFFER_SIZE */
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 4096
