@@ -1,6 +1,0 @@
-Especially while you’re a beginner, you may discover as you attempt this
-last step going from pseudo-code to machine instructions that you’ve misunderstood something or forgotten something, and that your pseudo-code isn’t
-complete or correct. (Or both!) You may also realize that there are better ways
-to do something in assembly statements than what a literal translation of the
-pseudo-code might give you. Learning is a messy business, and no matter how
-good you think you are, you will always be learning.
