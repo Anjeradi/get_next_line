@@ -47,7 +47,7 @@ char	*get_next_line(int fd);
 
 ssize_t	search_nl(const char *buffer, ssize_t chars_read);
 
-char	*append(t_line *line_s, const char *buffer, ssize_t bline_size);
+char	*append(t_line *line_s, t_stream *stream, ssize_t bline_size);
 
 void	my_memcpy(char *appended_string,
 			const char *line_or_buffer, ssize_t size);

@@ -18,27 +18,24 @@ char	*get_next_line(int fd)
 	static t_stream	s[MAX_FDS];
 	ssize_t			newline;
 
-	if (fd < 0)
+	if (fd < 0 || fd > 1023)
 		return (NULL);
 	ln.line = NULL;
 	ln.len = 0;
 	while (1)
 	{
-		read_into_buff(fd, &s[fd]);
+		read_into_buff(fd, s + fd);
 		if (s[fd].read < 1)
 			break ;
 		newline = search_nl(s[fd].buff + s[fd].curr, s[fd].read - s[fd].curr);
 		if (newline > -1)
 		{
-			ln.line = append(&ln, s[fd].buff + s[fd].curr, newline);
-			s[fd].curr += newline;
+			ln.line = append(&ln, s + fd, newline);
 			break ;
 		}
-		ln.line = append(&ln, s[fd].buff + s[fd].curr, s[fd].read - s[fd].curr);
+		ln.line = append(&ln, s + fd, s[fd].read - s[fd].curr);
 		if (!ln.line)
 			break ;
-		ln.len += s[fd].read - s[fd].curr;
-		s[fd].curr += s[fd].read - s[fd].curr;
 	}
 	return (ln.line);
 }

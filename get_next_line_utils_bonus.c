@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 ssize_t	search_nl(const char *buffer, ssize_t chars_read)
 {
@@ -26,9 +26,10 @@ ssize_t	search_nl(const char *buffer, ssize_t chars_read)
 	return (-1);
 }
 
-char	*append(t_line *line_s, const char *buffer, ssize_t bline_size)
+char	*append(t_line *line_s, t_stream *stream, ssize_t bline_size)
 {
 	char	*app_string;
+	char	*buffer;
 
 	app_string = malloc(line_s->len + bline_size + 1);
 	if (!app_string)
@@ -36,10 +37,13 @@ char	*append(t_line *line_s, const char *buffer, ssize_t bline_size)
 		free(line_s->line);
 		return (NULL);
 	}
+	buffer = stream->buff + stream->curr;
 	my_memcpy(app_string, line_s->line, line_s->len);
 	my_memcpy(app_string + line_s->len, buffer, bline_size);
 	app_string[line_s->len + bline_size] = '\0';
 	free(line_s->line);
+	line_s->len += bline_size;
+	stream->curr += bline_size;
 	return (app_string);
 }
 
@@ -62,11 +66,6 @@ void	read_into_buff(int fd, t_stream *stream)
 {
 	if (stream->curr < stream->read)
 		return ;
-	if (fd < 0)
-	{
-		stream->read = -1;
-		return ;
-	}
 	stream->curr = 0;
 	stream->read = read(fd, stream->buff, BUFFER_SIZE);
 }
